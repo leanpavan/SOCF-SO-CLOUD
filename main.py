@@ -3,7 +3,23 @@ import os, platform
 import psutil
 import json
 
+# Integrantes
+print(f"Nomes: Leandro José da Silva Pavan, Lucas da Costa Paula, Renan Americo Herculano")
+
+# Uso de CPU por núcleo
+print(f"CPU: {psutil.cpu_percent(percpu=True)}")
+
+# Memória
+print(f"Memória Usada: {psutil.virtual_memory().used / 1024 ** 2, "MB"}")
+
+# PID do processo
+print(f"PID: {os.getpid()}")
+
+# S.O
+print(f"Sistema Operacional: {platform.platform()}")
+
 APP = Flask(__name__)
+
 
 @APP.route("/")
 def home():
@@ -11,18 +27,31 @@ def home():
 
 @APP.get("/info")
 def info():
-    process = psutil.Process(os.getpid())
-    pid = process.pid
-    memoryInfo = process.memory_info()
-    memUsage = round((memoryInfo.vms / (1024 * 1024)),2)
-    cpuUsage = psutil.cpu_percent(interval=1)
-    so = os.name
     return json.dumps([
         {
-            'integrantes': [
+            'Integrantes': [
                 'Leandro José da Silva Pavan',
                 'Lucas da Costa Paula',
-                'Renan Herculano Americo'
+                'Renan Americo Herculano'
+            ]
+        }
+    ])
+
+@APP.get("/metricas")
+def metricas():
+    return json.dumps([
+        {
+            'CPU': [
+                psutil.virtual_memory().used / 1024 ** 2, "MB"
+            ],
+            'Memória Usada': [
+                psutil.virtual_memory().used / 1024 ** 2, "MB"
+            ],
+            'PID': [
+                os.getpid()
+            ],
+            'Sistema Operacional': [
+                platform.platform()
             ]
         }
     ])
